@@ -2,10 +2,10 @@
  * Canonical site strings + URL resolution for metadata, OG tags, and structured data.
  */
 
-export const SITE_TITLE = "SCS Nova / Cauris";
+export const SITE_TITLE = "SCS Nova";
 
 export const SITE_DESCRIPTION =
-  "Maryland studio: websites, brand, and disciplined updates — plus Cauris and B-Cauris (in active development) and RangeOS™ for ranges. Guided browser demos; direct email to the team.";
+  "Maryland studio building websites, brand systems, and operational tools — including Cauris, B-Cauris, RangeOS™, and DashboardOS. Guided demos available; contact the team directly.";
 
 /** Public site origin for absolute URLs (set NEXT_PUBLIC_SITE_URL in production). */
 export function siteMetadataBase(): URL {

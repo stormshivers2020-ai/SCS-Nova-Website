@@ -2,10 +2,23 @@
 @tailwind components;
 @tailwind utilities;
 
-/* —— Brand tokens (SCS Nova / Cauris) —— */
+/* —— Brand tokens (SCS Nova · professional studio) —— */
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
+  --nova-ink: #0f172a;
+  --nova-slate: #334155;
+  --nova-muted: #64748b;
+  --nova-line: #e2e8f0;
+  --nova-soft: #f1f5f9;
+  --nova-wash: #e8eef5;
+  --nova-paper: #f7f8fa;
+  --nova-surface: #ffffff;
+  --nova-accent: #9a7b2f;
+  --nova-accent-deep: #7a6226;
+  --nova-brass: #b8952a;
+
+  /* Legacy aliases used by demos / existing class names */
   --cauris-black: #000000;
   --cauris-void: #030304;
   --cauris-space: #050508;
@@ -24,25 +37,25 @@
   --cauris-nebula: rgba(88, 60, 180, 0.14);
   --cauris-horizon: rgba(15, 23, 42, 0.6);
 
-  --cauris-text: #fafafa;
-  --cauris-muted: #d4d4d8;
+  --cauris-text: var(--nova-ink);
+  --cauris-muted: var(--nova-muted);
 
-  --cauris-radius-card: 1.25rem;
+  --cauris-radius-card: 1rem;
   --cauris-radius-pill: 9999px;
-  /* Unified motion — one easing, tiered durations (restrained, cinematic) */
+
   --cauris-ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
-  --cauris-duration-hover: 380ms;
-  --cauris-duration-surface: 540ms;
-  --cauris-duration-reveal: 880ms;
-  --cauris-duration-reveal-slow: 1040ms;
-  --cauris-duration-hero: 940ms;
+  --cauris-duration-hover: 280ms;
+  --cauris-duration-surface: 400ms;
+  --cauris-duration-reveal: 700ms;
+  --cauris-duration-reveal-slow: 880ms;
+  --cauris-duration-hero: 720ms;
   --cauris-duration-step: 700ms;
-  --cauris-duration-route: 400ms;
+  --cauris-duration-route: 320ms;
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: var(--cauris-black);
+  background-color: var(--nova-paper);
 }
 
 @supports (scrollbar-gutter: stable) {
@@ -54,22 +67,78 @@ html {
 body {
   @apply antialiased;
   background-color: transparent;
-  color: var(--cauris-text);
+  color: var(--nova-ink);
   text-rendering: optimizeLegibility;
 }
 
 ::selection {
-  background-color: rgba(244, 176, 66, 0.22);
-  color: #fafafa;
+  background-color: rgba(154, 123, 47, 0.18);
+  color: var(--nova-ink);
 }
 
-/* —— Full-viewport cinematic stack (fixed, non-interactive) —— */
+/* —— Marketing ambient: calm studio wash (no stars / nebula) —— */
 .cauris-ambient {
   pointer-events: none;
   position: fixed;
   inset: 0;
   z-index: -1;
-  background-color: transparent;
+  background-color: var(--nova-paper);
+  background-image:
+    radial-gradient(
+      ellipse 90% 55% at 12% -10%,
+      rgba(232, 238, 245, 0.95) 0%,
+      transparent 58%
+    ),
+    radial-gradient(
+      ellipse 70% 45% at 100% 8%,
+      rgba(184, 149, 42, 0.06) 0%,
+      transparent 52%
+    ),
+    linear-gradient(
+      180deg,
+      #f7f8fa 0%,
+      #f3f5f8 42%,
+      #eef1f5 100%
+    );
+}
+
+.cauris-grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.35;
+  background-image: linear-gradient(rgba(15, 23, 42, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 23, 42, 0.035) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, black 15%, transparent 78%);
+}
+
+/* Starfield retained for demos only — muted on marketing */
+.cauris-starfield {
+  display: none;
+}
+
+.cauris-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 80% 70% at 50% 40%,
+    transparent 40%,
+    rgba(15, 23, 42, 0.03) 100%
+  );
+}
+
+.cauris-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.03;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* —— Demo / product experiences keep the dark cosmic stage —— */
+.demo-ambient,
+.theme-demo .cauris-ambient {
+  background-color: #030304;
   background-image:
     radial-gradient(
       ellipse 120% 80% at 50% -30%,
@@ -86,11 +155,6 @@ body {
       rgba(244, 176, 66, 0.025) 0%,
       transparent 62%
     ),
-    radial-gradient(
-      ellipse 70% 50% at 0% 80%,
-      rgba(15, 23, 42, 0.1) 0%,
-      transparent 48%
-    ),
     linear-gradient(
       to bottom,
       rgba(3, 3, 4, 0.07) 0%,
@@ -101,20 +165,9 @@ body {
     );
 }
 
-.cauris-grid {
-  position: absolute;
-  inset: 0;
-  opacity: 0.14;
-  background-image: linear-gradient(
-      rgba(255, 255, 255, 0.03) 1px,
-      transparent 1px
-    ),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-  background-size: 64px 64px;
-  mask-image: radial-gradient(ellipse 85% 70% at 50% 40%, black 20%, transparent 75%);
-}
-
-.cauris-starfield {
+.demo-ambient .cauris-starfield,
+.theme-demo .cauris-starfield {
+  display: block;
   position: absolute;
   inset: 0;
   opacity: 0.36;
@@ -132,27 +185,17 @@ body {
     radial-gradient(1px 1px at 92% 88%, rgba(255, 255, 255, 0.2) 50%, transparent 51%);
 }
 
-/* Deeper parallax star layer (moved subtly via JS) */
-.cauris-depth-layer {
-  z-index: 0;
-  opacity: 0.35;
-  mix-blend-mode: screen;
-  background-image: radial-gradient(
-      1px 1px at 18% 62%,
-      rgba(255, 248, 220, 0.5) 50%,
-      transparent 51%
-    ),
-    radial-gradient(1px 1px at 52% 28%, rgba(255, 255, 255, 0.28) 50%, transparent 51%),
-    radial-gradient(1px 1px at 78% 74%, rgba(255, 255, 255, 0.22) 50%, transparent 51%),
-    radial-gradient(1px 1px at 36% 14%, rgba(253, 230, 138, 0.35) 50%, transparent 51%),
-    radial-gradient(1px 1px at 64% 48%, rgba(255, 255, 255, 0.18) 50%, transparent 51%),
-    radial-gradient(1.5px 1.5px at 84% 36%, rgba(255, 255, 255, 0.4) 50%, transparent 51%);
-  mask-image: radial-gradient(ellipse 95% 80% at 50% 42%, black 10%, transparent 72%);
+.demo-ambient .cauris-grid,
+.theme-demo .cauris-grid {
+  opacity: 0.14;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 85% 70% at 50% 40%, black 20%, transparent 75%);
 }
 
-.cauris-vignette {
-  position: absolute;
-  inset: 0;
+.demo-ambient .cauris-vignette,
+.theme-demo .cauris-vignette {
   background: radial-gradient(
     ellipse 75% 65% at 50% 45%,
     transparent 0%,
@@ -160,188 +203,138 @@ body {
   );
 }
 
-.cauris-grain {
-  position: absolute;
-  inset: 0;
-  opacity: 0.045;
-  pointer-events: none;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+.cauris-depth-layer {
+  display: none;
 }
 
-/* —— Layout: premium section rhythm —— */
+/* —— Layout rhythm —— */
 @layer components {
   .section-y {
-    @apply py-24 sm:py-28 md:py-36 lg:py-44;
+    @apply py-20 sm:py-24 md:py-28 lg:py-32;
   }
 
   .section-y-tight {
-    @apply py-16 sm:py-20 md:py-28;
+    @apply py-14 sm:py-16 md:py-20;
   }
 
   .container-brand {
     @apply mx-auto w-full max-w-5xl px-4 sm:px-7 lg:px-10;
   }
 
-  /** Unified editorial label — homepage + demos */
   .cauris-kicker {
-    @apply font-mono text-[10px] font-medium uppercase tracking-[0.32em] text-zinc-400 sm:text-[11px] sm:tracking-[0.26em];
+    @apply font-mono text-[10px] font-medium uppercase tracking-[0.28em] text-nova-muted sm:text-[11px] sm:tracking-[0.24em];
   }
 
-  /** Primary CTA — gold fill, dimensional, restrained motion */
+  .nova-section {
+    @apply border-t border-nova-line/80 bg-white/55;
+  }
+
+  .nova-card {
+    @apply flex flex-col rounded-brand border border-nova-line bg-white p-7 shadow-nova-sm transition-[border-color,box-shadow,transform] duration-[var(--cauris-duration-surface)] ease-[cubic-bezier(0.22,1,0.36,1)] sm:p-8;
+  }
+
+  .nova-card:hover {
+    @apply border-nova-accent/30 shadow-nova-md;
+    transform: translateY(-1px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nova-card:hover {
+      transform: none;
+    }
+  }
+
+  /** Primary CTA — solid accent, no glow bloom */
   .cauris-btn-primary {
-    @apply inline-flex h-12 min-h-12 w-full items-center justify-center rounded-full px-7 text-sm font-semibold text-black sm:w-auto sm:px-8;
-    background: linear-gradient(
-      180deg,
-      rgba(244, 176, 66, 0.98) 0%,
-      rgba(232, 148, 58, 0.96) 100%
-    );
-    box-shadow:
-      inset 0 1px 0 rgba(255, 253, 240, 0.22),
-      0 0 0 1px rgba(201, 162, 39, 0.14),
-      0 10px 36px rgba(0, 0, 0, 0.32),
-      0 0 52px rgba(244, 176, 66, 0.12);
+    @apply inline-flex h-12 min-h-12 w-full items-center justify-center rounded-md px-7 text-sm font-semibold text-white sm:w-auto sm:px-8;
+    background: linear-gradient(180deg, #a88832 0%, var(--nova-accent-deep) 100%);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.18) inset, 0 8px 20px rgba(15, 23, 42, 0.1);
     transition:
       transform var(--cauris-duration-hover) var(--cauris-ease-out-expo),
       box-shadow var(--cauris-duration-hover) var(--cauris-ease-out-expo),
-      filter var(--cauris-duration-hover) ease,
       background var(--cauris-duration-hover) var(--cauris-ease-out-expo);
   }
 
   .cauris-btn-primary:hover {
-    background: linear-gradient(
-      180deg,
-      rgba(253, 230, 138, 0.99) 0%,
-      rgba(244, 176, 66, 0.98) 100%
-    );
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.28),
-      0 0 0 1px rgba(244, 176, 66, 0.22),
-      0 14px 44px rgba(0, 0, 0, 0.38),
-      0 0 72px rgba(244, 176, 66, 0.16);
-    transform: translateY(-0.5px);
+    background: linear-gradient(180deg, #b8952a 0%, #8a6f28 100%);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.22) inset, 0 10px 24px rgba(15, 23, 42, 0.12);
+    transform: translateY(-1px);
   }
 
   .cauris-btn-primary:focus-visible {
-    @apply outline-none ring-2 ring-cauris-flame ring-offset-2 ring-offset-black;
+    @apply outline-none ring-2 ring-nova-accent ring-offset-2 ring-offset-nova-paper;
   }
 
-  /** Secondary — gold glass rail */
   .cauris-btn-secondary {
-    @apply inline-flex h-12 min-h-12 w-full items-center justify-center rounded-full border px-7 text-sm font-semibold text-cauris-dawn ring-1 sm:w-auto sm:px-8;
-    border-color: rgba(201, 162, 39, 0.36);
-    background-color: rgba(244, 176, 66, 0.09);
-    --tw-ring-color: rgba(201, 162, 39, 0.14);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.06),
-      0 8px 28px rgba(0, 0, 0, 0.22);
+    @apply inline-flex h-12 min-h-12 w-full items-center justify-center rounded-md border border-nova-line bg-white px-7 text-sm font-semibold text-nova-ink ring-1 ring-nova-ink/[0.04] sm:w-auto sm:px-8;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
     transition:
       transform var(--cauris-duration-hover) var(--cauris-ease-out-expo),
       border-color var(--cauris-duration-hover) var(--cauris-ease-out-expo),
       background-color var(--cauris-duration-hover) var(--cauris-ease-out-expo),
-      color var(--cauris-duration-hover) var(--cauris-ease-out-expo),
       box-shadow var(--cauris-duration-hover) var(--cauris-ease-out-expo);
   }
 
   .cauris-btn-secondary:hover {
-    @apply text-zinc-50;
-    border-color: rgba(244, 176, 66, 0.48);
-    background-color: rgba(244, 176, 66, 0.14);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.08),
-      0 12px 40px rgba(0, 0, 0, 0.28),
-      0 0 48px rgba(244, 176, 66, 0.1);
-    transform: translateY(-0.5px);
+    @apply border-nova-accent/40 bg-nova-soft;
+    transform: translateY(-1px);
   }
 
   .cauris-btn-secondary:focus-visible {
-    @apply outline-none ring-2 ring-cauris-flame ring-offset-2 ring-offset-black;
+    @apply outline-none ring-2 ring-nova-accent ring-offset-2 ring-offset-nova-paper;
   }
 
-  /** Tertiary — neutral glass */
   .cauris-btn-tertiary {
-    @apply inline-flex h-12 min-h-12 w-full items-center justify-center rounded-full border border-white/[0.11] bg-white/[0.045] px-7 text-sm font-medium text-zinc-100 ring-1 ring-white/[0.07] sm:w-auto sm:px-8;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    @apply inline-flex h-12 min-h-12 w-full items-center justify-center rounded-md border border-transparent bg-transparent px-7 text-sm font-medium text-nova-slate sm:w-auto sm:px-8;
     transition:
       transform var(--cauris-duration-hover) var(--cauris-ease-out-expo),
-      border-color var(--cauris-duration-hover) var(--cauris-ease-out-expo),
-      background-color var(--cauris-duration-hover) var(--cauris-ease-out-expo),
       color var(--cauris-duration-hover) var(--cauris-ease-out-expo),
-      box-shadow var(--cauris-duration-hover) var(--cauris-ease-out-expo);
+      background-color var(--cauris-duration-hover) var(--cauris-ease-out-expo);
   }
 
   .cauris-btn-tertiary:hover {
-    @apply border-gold-fade bg-white/[0.06] text-zinc-50;
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.07),
-      0 10px 32px rgba(0, 0, 0, 0.2);
-    transform: translateY(-0.5px);
+    @apply bg-nova-soft text-nova-ink;
   }
 
   .cauris-btn-tertiary:focus-visible {
-    @apply outline-none ring-2 ring-cauris-flame ring-offset-2 ring-offset-black;
+    @apply outline-none ring-2 ring-nova-accent ring-offset-2 ring-offset-nova-paper;
   }
 
-  /** In-card CTAs — same language, rectangular radius */
   .cauris-btn-primary-card {
-    @apply inline-flex min-h-12 flex-1 items-center justify-center rounded-xl px-6 py-3.5 text-sm font-semibold tracking-tight text-black sm:flex-none sm:min-h-11 sm:px-8 sm:py-0 sm:text-base;
-    background: linear-gradient(
-      180deg,
-      rgba(244, 176, 66, 0.98) 0%,
-      rgba(232, 148, 58, 0.96) 100%
-    );
-    box-shadow:
-      inset 0 1px 0 rgba(255, 253, 240, 0.2),
-      0 0 0 1px rgba(201, 162, 39, 0.12),
-      0 8px 28px rgba(0, 0, 0, 0.28),
-      0 0 44px rgba(244, 176, 66, 0.09);
+    @apply inline-flex min-h-12 flex-1 items-center justify-center rounded-md px-6 py-3.5 text-sm font-semibold tracking-tight text-white sm:flex-none sm:min-h-11 sm:px-8 sm:py-0 sm:text-base;
+    background: linear-gradient(180deg, #a88832 0%, var(--nova-accent-deep) 100%);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.18) inset, 0 8px 20px rgba(15, 23, 42, 0.1);
     transition:
       transform var(--cauris-duration-hover) var(--cauris-ease-out-expo),
       box-shadow var(--cauris-duration-hover) var(--cauris-ease-out-expo),
-      background var(--cauris-duration-hover) var(--cauris-ease-out-expo),
-      border-color var(--cauris-duration-hover) var(--cauris-ease-out-expo),
-      color var(--cauris-duration-hover) var(--cauris-ease-out-expo);
+      background var(--cauris-duration-hover) var(--cauris-ease-out-expo);
   }
 
   .cauris-btn-primary-card:hover {
-    background: linear-gradient(
-      180deg,
-      rgba(253, 230, 138, 0.99) 0%,
-      rgba(244, 176, 66, 0.98) 100%
-    );
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.26),
-      0 0 0 1px rgba(244, 176, 66, 0.2),
-      0 12px 36px rgba(0, 0, 0, 0.34),
-      0 0 56px rgba(244, 176, 66, 0.12);
-    transform: translateY(-0.5px);
+    background: linear-gradient(180deg, #b8952a 0%, #8a6f28 100%);
+    transform: translateY(-1px);
   }
 
   .cauris-btn-primary-card:focus-visible {
-    @apply outline-none ring-2 ring-cauris-flame ring-offset-2 ring-offset-black;
+    @apply outline-none ring-2 ring-nova-accent ring-offset-2 ring-offset-nova-paper;
   }
 
   .cauris-btn-tertiary-card {
-    @apply inline-flex min-h-12 flex-1 items-center justify-center rounded-xl border border-white/[0.12] bg-white/[0.05] px-6 py-3.5 text-sm font-semibold tracking-tight text-zinc-100 ring-1 ring-white/[0.07] sm:flex-none sm:min-h-11 sm:px-8 sm:py-0 sm:text-base;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    @apply inline-flex min-h-12 flex-1 items-center justify-center rounded-md border border-nova-line bg-white px-6 py-3.5 text-sm font-semibold tracking-tight text-nova-ink sm:flex-none sm:min-h-11 sm:px-8 sm:py-0 sm:text-base;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
     transition:
       transform var(--cauris-duration-hover) var(--cauris-ease-out-expo),
       border-color var(--cauris-duration-hover) var(--cauris-ease-out-expo),
-      background-color var(--cauris-duration-hover) var(--cauris-ease-out-expo),
-      color var(--cauris-duration-hover) var(--cauris-ease-out-expo),
-      box-shadow var(--cauris-duration-hover) var(--cauris-ease-out-expo);
+      background-color var(--cauris-duration-hover) var(--cauris-ease-out-expo);
   }
 
   .cauris-btn-tertiary-card:hover {
-    @apply bg-white/[0.06] text-zinc-50;
-    border-color: rgba(201, 162, 39, 0.25);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.07),
-      0 10px 32px rgba(0, 0, 0, 0.22);
-    transform: translateY(-0.5px);
+    @apply border-nova-accent/35 bg-nova-soft;
+    transform: translateY(-1px);
   }
 
   .cauris-btn-tertiary-card:focus-visible {
-    @apply outline-none ring-2 ring-cauris-flame ring-offset-2 ring-offset-black;
+    @apply outline-none ring-2 ring-nova-accent ring-offset-2 ring-offset-nova-paper;
   }
 }
 
@@ -355,24 +348,22 @@ body {
   }
 }
 
-/* —— Reusable glow & surface utilities —— */
 @layer utilities {
   .glow-gold-soft {
-    box-shadow: 0 0 52px var(--cauris-glow-soft), 0 0 128px rgba(244, 176, 66, 0.07);
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
   }
 
   .glow-gold-focus {
-    box-shadow: 0 0 0 1px rgba(244, 176, 66, 0.28), 0 0 40px var(--cauris-glow-mid);
+    box-shadow: 0 0 0 1px rgba(154, 123, 47, 0.28);
   }
 
   .ring-gold-subtle {
-    box-shadow: inset 0 0 0 1px rgba(201, 162, 39, 0.18);
+    box-shadow: inset 0 0 0 1px rgba(154, 123, 47, 0.18);
   }
 
-  /** Demo chrome + inline controls — matches .cauris-btn-* timing */
   .cauris-transition-interactive {
-    transition-property: transform, box-shadow, border-color, background-color, color, background, opacity,
-      filter;
+    transition-property: transform, box-shadow, border-color, background-color, color, background,
+      opacity, filter;
     transition-duration: var(--cauris-duration-hover);
     transition-timing-function: var(--cauris-ease-out-expo);
   }
@@ -391,26 +382,21 @@ body {
   }
 
   .border-gold-fade {
-    border-color: rgba(201, 162, 39, 0.22);
+    border-color: rgba(154, 123, 47, 0.28);
   }
 
   .bg-glass-header {
-    background: linear-gradient(
-      to bottom,
-      rgba(0, 0, 0, 0.2) 0%,
-      rgba(0, 0, 0, 0.05) 100%
-    );
-    backdrop-filter: blur(14px) saturate(1.06);
-    -webkit-backdrop-filter: blur(14px) saturate(1.06);
-    box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+    background: rgba(247, 248, 250, 0.82);
+    backdrop-filter: blur(12px) saturate(1.05);
+    -webkit-backdrop-filter: blur(12px) saturate(1.05);
+    box-shadow: inset 0 -1px 0 rgba(15, 23, 42, 0.06);
   }
 }
 
-/* Homepage hero — flagship entrance (stagger via animation-delay) */
 @keyframes hero-reveal {
   from {
     opacity: 0;
-    transform: translate3d(0, 12px, 0);
+    transform: translate3d(0, 10px, 0);
   }
   to {
     opacity: 1;
@@ -432,39 +418,22 @@ body {
   }
 }
 
-/* Logo glow: slow breathe — transform handled on parent for parallax (hero mark) */
-@media (prefers-reduced-motion: no-preference) {
-  .cauris-logo-breathe {
-    animation: cauris-logo-breathe 6.25s ease-in-out infinite;
-  }
+/* Logo: calm presence, no pulse glow */
+.cauris-logo-breathe {
+  animation: none;
 }
 
-@keyframes cauris-logo-breathe {
-  0%,
-  100% {
-    filter: drop-shadow(0 0 32px rgba(244, 176, 66, 0.16))
-      drop-shadow(0 0 72px rgba(232, 148, 58, 0.08))
-      drop-shadow(0 24px 48px rgba(0, 0, 0, 0.35));
-    transform: scale(1);
-  }
-  50% {
-    filter: drop-shadow(0 0 48px rgba(244, 176, 66, 0.28))
-      drop-shadow(0 0 110px rgba(201, 162, 39, 0.11))
-      drop-shadow(0 28px 56px rgba(0, 0, 0, 0.4));
-    transform: scale(1.012);
-  }
+.cauris-helix-dash {
+  stroke-dasharray: 5 16;
 }
 
-/* Helix visual — drifting dash (no JS) */
 @media (prefers-reduced-motion: no-preference) {
   .cauris-helix-dash {
-    stroke-dasharray: 5 16;
-    stroke-dashoffset: 0;
-    animation: cauris-helix-flow 24s linear infinite;
+    animation: cauris-helix-flow 28s linear infinite;
   }
 
   .cauris-helix-dash--lag {
-    animation-duration: 32s;
+    animation-duration: 36s;
     animation-direction: reverse;
   }
 }
@@ -475,22 +444,12 @@ body {
   }
 }
 
-/* Glass system cards */
 .cauris-glass-card {
   border-radius: var(--cauris-radius-card);
-  background: linear-gradient(
-    152deg,
-    rgba(255, 255, 255, 0.11) 0%,
-    rgba(255, 255, 255, 0.045) 42%,
-    rgba(0, 0, 0, 0.05) 100%
-  );
-  border: 1px solid rgba(255, 255, 255, 0.13);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.09),
-    0 22px 52px rgba(0, 0, 0, 0.24),
-    0 0 0 1px rgba(0, 0, 0, 0.2);
-  backdrop-filter: blur(15px) saturate(1.1);
-  -webkit-backdrop-filter: blur(15px) saturate(1.1);
+  background: #ffffff;
+  border: 1px solid var(--nova-line);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 12px 28px rgba(15, 23, 42, 0.06);
+  backdrop-filter: none;
   transition:
     transform var(--cauris-duration-surface) var(--cauris-ease-out-expo),
     border-color var(--cauris-duration-surface) var(--cauris-ease-out-expo),
@@ -498,23 +457,11 @@ body {
 }
 
 .cauris-glass-card:hover {
-  border-color: rgba(201, 162, 39, 0.28);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.1),
-    0 30px 64px rgba(0, 0, 0, 0.3),
-    0 0 0 1px rgba(244, 176, 66, 0.08),
-    0 0 56px rgba(244, 176, 66, 0.07);
+  border-color: rgba(154, 123, 47, 0.32);
+  box-shadow: 0 2px 4px rgba(15, 23, 42, 0.04), 0 18px 36px rgba(15, 23, 42, 0.08);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .cauris-glass-card {
-    transition:
-      border-color var(--cauris-duration-hover) ease,
-      box-shadow var(--cauris-duration-hover) ease;
-  }
-}
-
-/* B-Cauris operational visual — restrained motion */
+/* B-Cauris / demo motion kept for product demos */
 @media (prefers-reduced-motion: no-preference) {
   .bcauris-pulse-dot {
     animation: bcauris-dot 3.2s ease-in-out infinite;
@@ -571,7 +518,6 @@ body {
   }
 }
 
-/* —— Cauris product demo — chrome + step transitions —— */
 .demo-cauris-header {
   background: linear-gradient(
     to bottom,
@@ -647,7 +593,6 @@ body {
   }
 }
 
-/* —— DashboardOS demo — product surfaces + light stagger —— */
 @media (prefers-reduced-motion: no-preference) {
   .demo-dashboardos-product {
     animation: demo-dashboardos-surface-in 0.55s var(--cauris-ease-out-expo) both;
@@ -693,7 +638,6 @@ body {
   }
 }
 
-/* —— Demo Workspace — restrained bubble / signal entrance —— */
 @media (prefers-reduced-motion: no-preference) {
   .demo-workspace-bubble {
     animation: demo-workspace-bubble-in var(--cauris-duration-surface) var(--cauris-ease-out-expo) both;
@@ -733,7 +677,6 @@ body {
   }
 }
 
-/* —— Demo Timeline — restrained entry reveal —— */
 @media (prefers-reduced-motion: no-preference) {
   .demo-timeline-entry {
     animation: demo-timeline-entry-in var(--cauris-duration-surface) var(--cauris-ease-out-expo) both;
@@ -757,7 +700,6 @@ body {
   }
 }
 
-/* —— Demo Helix — summary cards —— */
 @media (prefers-reduced-motion: no-preference) {
   .demo-helix-card {
     animation: demo-timeline-entry-in var(--cauris-duration-surface) var(--cauris-ease-out-expo) both;
@@ -770,7 +712,6 @@ body {
   }
 }
 
-/* —— Demo Insight — hero + insight cards —— */
 @media (prefers-reduced-motion: no-preference) {
   .demo-insight-hero {
     animation: demo-timeline-entry-in var(--cauris-duration-surface) var(--cauris-ease-out-expo) both;
@@ -788,7 +729,6 @@ body {
   }
 }
 
-/* —— Demo Compass — orientation hero + guidance cards —— */
 @media (prefers-reduced-motion: no-preference) {
   .demo-compass-hero {
     animation: demo-timeline-entry-in var(--cauris-duration-surface) var(--cauris-ease-out-expo) both;
@@ -806,7 +746,6 @@ body {
   }
 }
 
-/* —— Demo Vault — retention hero + artifact tiles —— */
 @media (prefers-reduced-motion: no-preference) {
   .demo-vault-hero {
     animation: demo-timeline-entry-in var(--cauris-duration-surface) var(--cauris-ease-out-expo) both;
@@ -824,7 +763,6 @@ body {
   }
 }
 
-/* —— Demo Early Access — CTA cards —— */
 @media (prefers-reduced-motion: no-preference) {
   .demo-early-cta {
     animation: demo-timeline-entry-in var(--cauris-duration-surface) var(--cauris-ease-out-expo) both;
@@ -837,11 +775,10 @@ body {
   }
 }
 
-/* —— App Router template — restrained entry on client navigations —— */
 @keyframes cauris-route-enter {
   from {
     opacity: 0;
-    transform: translate3d(0, 8px, 0);
+    transform: translate3d(0, 6px, 0);
   }
   to {
     opacity: 1;

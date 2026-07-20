@@ -1,20 +1,19 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Playfair_Display } from "next/font/google";
-import Image from "next/image";
+import { Outfit, Source_Sans_3 } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/site/Navbar";
 import { OrganizationJsonLd } from "./OrganizationJsonLd";
 import { SITE_DESCRIPTION, SITE_TITLE, siteMetadataBase } from "@/data/siteMeta";
 
-const inter = Inter({
+const sourceSans = Source_Sans_3({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-sans",
   display: "swap",
 });
 
-const playfair = Playfair_Display({
+const outfit = Outfit({
   subsets: ["latin"],
-  variable: "--font-playfair",
+  variable: "--font-display",
   display: "swap",
 });
 
@@ -39,7 +38,7 @@ export const metadata: Metadata = {
         url: "/logo.png",
         width: 320,
         height: 320,
-        alt: "Cauris mark — SCS Nova",
+        alt: "SCS Nova / Cauris mark",
       },
     ],
   },
@@ -50,14 +49,14 @@ export const metadata: Metadata = {
   },
   appleWebApp: {
     capable: true,
-    statusBarStyle: "black-translucent",
+    statusBarStyle: "default",
     title: "SCS Nova",
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#000000",
-  colorScheme: "dark",
+  themeColor: "#f7f8fa",
+  colorScheme: "light",
 };
 
 export default function RootLayout({
@@ -66,23 +65,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${playfair.variable}`}>
-      <body className="min-h-screen bg-transparent text-zinc-100 antialiased">
+    <html lang="en" className={`${sourceSans.variable} ${outfit.variable}`}>
+      <body className="min-h-screen bg-nova-paper font-sans text-nova-ink antialiased">
         <OrganizationJsonLd />
-        <div
-          className="pointer-events-none fixed inset-0 -z-10 min-h-[100dvh] w-full overflow-hidden"
-          aria-hidden
-        >
-          <Image
-            src="/FULL-BACKGROUND.png"
-            alt=""
-            aria-hidden={true}
-            priority
-            fill
-            sizes="100vw"
-            className="h-full min-h-[100dvh] w-full object-cover opacity-[0.52]"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/24 via-black/10 to-black/30" />
+        <div className="cauris-ambient" aria-hidden>
+          <div className="cauris-grid" />
+          <div className="cauris-vignette" />
+          <div className="cauris-grain" />
         </div>
         <Navbar />
         <main className="relative">{children}</main>
