@@ -2,10 +2,10 @@
  * Canonical site strings + URL resolution for metadata, OG tags, and structured data.
  */
 
-export const SITE_TITLE = "SCS Nova";
+export const SITE_TITLE = "RAVEN: Continuity Remains — SCSNova";
 
 export const SITE_DESCRIPTION =
-  "Maryland studio building websites, brand systems, and operational tools — including Cauris, B-Cauris, RangeOS™, and DashboardOS. Guided demos available; contact the team directly.";
+  "Memory has a price. So does power. RAVEN: Continuity Remains, Book One by Storm Caurice Shivers. An SCSNova original novel.";
 
 /** Public site origin for absolute URLs (set NEXT_PUBLIC_SITE_URL in production). */
 export function siteMetadataBase(): URL {

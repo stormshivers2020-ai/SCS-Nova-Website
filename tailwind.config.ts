@@ -39,8 +39,6 @@ const config: Config = {
         mono: ["var(--font-mono)", "ui-monospace", "monospace"],
       },
       boxShadow: {
-        "nova-sm": "0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.06)",
-        "nova-md": "0 2px 4px rgba(15, 23, 42, 0.04), 0 16px 40px rgba(15, 23, 42, 0.08)",
         "glow-gold": "0 0 40px rgba(244, 176, 66, 0.12), 0 0 100px rgba(232, 148, 58, 0.06)",
         "glow-gold-lg": "0 0 60px rgba(244, 176, 66, 0.18), 0 0 140px rgba(201, 162, 39, 0.08)",
         "cauris-inset-soft": "inset 0 1px 0 rgba(255, 255, 255, 0.07)",
@@ -51,18 +49,18 @@ const config: Config = {
         "cauris-glow-floor": "0 0 80px rgba(244, 176, 66, 0.07), 0 32px 80px rgba(0, 0, 0, 0.35)",
       },
       borderRadius: {
-        brand: "1rem",
-        "brand-lg": "1.25rem",
-        "brand-sm": "0.75rem",
+        brand: "1.25rem",
+        "brand-lg": "1.5rem",
       },
       animation: {
-        "fade-up": "fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards",
+        /** Aligned with homepage `.hero-reveal` — same easing, similar travel */
+        "fade-up": "fade-up 0.94s cubic-bezier(0.22, 1, 0.36, 1) forwards",
         "pulse-slow": "pulse-slow 5s ease-in-out infinite",
         twinkle: "twinkle 6s ease-in-out infinite",
       },
       keyframes: {
         "fade-up": {
-          "0%": { opacity: "0", transform: "translateY(10px)" },
+          "0%": { opacity: "0", transform: "translateY(12px)" },
           "100%": { opacity: "1", transform: "translateY(0)" },
         },
         "pulse-slow": {

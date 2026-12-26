@@ -10,7 +10,7 @@ export function OrganizationJsonLd() {
     alternateName: SITE_TITLE,
     description: SITE_DESCRIPTION,
     url: base,
-    logo: `${base}/logo.png`,
+    logo: `${base}/raven/covers/book-01-continuity-remains.jpg`,
     address: {
       "@type": "PostalAddress",
       streetAddress: "16A Belair South Parkway",

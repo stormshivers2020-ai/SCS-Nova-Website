@@ -1,29 +1,12 @@
-import {
-  BuildStatusSection,
-  CompanyContactSection,
-  DemosPreviewSection,
-  Hero,
-  ProductsOverviewSection,
-  SelectedWorkSection,
-  ServicesSection,
-  TheFutureSection,
-  WhatWeDoSection,
-} from "@/components/site";
+import type { Metadata } from "next";
+import { RavenHome } from "@/components/raven/RavenHome";
+import { ravenBookOne } from "@/data/ravenBook";
+
+export const metadata: Metadata = {
+  title: `${ravenBookOne.title}: ${ravenBookOne.subtitle}`,
+  description: `${ravenBookOne.tagline} ${ravenBookOne.title}: ${ravenBookOne.subtitle} by ${ravenBookOne.author}. ${ravenBookOne.imprint}.`,
+};
 
 export default function Home() {
-  return (
-    <div className="relative min-h-[100dvh] overflow-x-hidden">
-      <div>
-        <Hero />
-        <WhatWeDoSection />
-        <ProductsOverviewSection />
-        <SelectedWorkSection />
-        <BuildStatusSection />
-        <TheFutureSection />
-        <ServicesSection />
-        <DemosPreviewSection />
-        <CompanyContactSection />
-      </div>
-    </div>
-  );
+  return <RavenHome />;
 }
